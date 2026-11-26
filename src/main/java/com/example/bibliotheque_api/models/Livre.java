@@ -7,6 +7,10 @@ import jakarta.persistence.Id;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.CascadeType;
+import java.util.List;
+import java.util.ArrayList;
 
 @Getter
 @Setter
@@ -14,12 +18,14 @@ import lombok.Setter;
 @NoArgsConstructor
 
 public class Livre {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
     private Long id;
     private String title;
     private String author;
     private double price;
 
-    
+    @OneToMany(mappedBy = "livre", cascade = CascadeType.REMOVE)
+    private List<Avis> avis = new ArrayList<>();
 }
