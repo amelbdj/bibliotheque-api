@@ -7,6 +7,7 @@ import com.example.bibliotheque_api.models.Avis;
 import com.example.bibliotheque_api.models.Livre;
 import com.example.bibliotheque_api.repository.AvisRepository;
 import com.example.bibliotheque_api.repository.LivreRepository;
+import com.example.bibliotheque_api.dto.AvisLiaisonDto;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -28,9 +29,9 @@ public class AvisService {
         this.avisMapper = avisMapper;
     }
 
-    public AvisResponseDto createAvis(AvisRequestDto dto) {
+    public AvisResponseDto createAvis(Long livreId, AvisRequestDto dto) {
 
-        Livre livre = livreRepository.findById(dto.livreId())
+        Livre livre = livreRepository.findById(livreId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Livre introuvable"));
@@ -51,7 +52,7 @@ public class AvisService {
                         "Avis introuvable"));
     }
 
-    public AvisResponseDto updateAvis(Long id, AvisRequestDto dto) {
+    public AvisResponseDto updateAvis(Long id, AvisLiaisonDto dto) {
 
         Avis existingAvis = getAvisById(id);
 
@@ -60,17 +61,17 @@ public class AvisService {
                         HttpStatus.NOT_FOUND,
                         "Livre introuvable"));
 
-        existingAvis.setCommentaire(dto.commentaire());
-        existingAvis.setNote(dto.note());
         existingAvis.setLivre(livre);
 
         return avisMapper.toDto(avisRepository.save(existingAvis));
     }
 
-    public void deleteAvis(Long id) {
+    public void detachAvis(Long id) {
 
         Avis avis = getAvisById(id);
 
-        avisRepository.delete(avis);
+        avis.setLivre(null);
+
+        avisRepository.save(avis);
     }
 }

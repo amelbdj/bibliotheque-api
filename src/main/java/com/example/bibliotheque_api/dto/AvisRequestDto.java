@@ -7,11 +7,9 @@ import jakarta.validation.constraints.Max;
 
 public record AvisRequestDto(
 
-        @NotBlank(message = "Le commentaire est obligatoire") String commentaire,
+                @NotBlank(message = "Le commentaire est obligatoire") String commentaire,
 
-        @NotNull(message = "La note est obligatoire") @Min(value = 1) @Max(value = 5) Integer note,
-
-        @NotNull(message = "L'identifiant du livre est obligatoire") Long livreId
+                @NotNull(message = "La note est obligatoire") @Min(value = 1, message = "La note doit être au minimum de 1") @Max(value = 5, message = "La note doit être au maximum de 5") Integer note
 
 ) {
 }

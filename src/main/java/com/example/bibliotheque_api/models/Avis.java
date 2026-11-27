@@ -25,6 +25,6 @@ public class Avis {
     private int note;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "livre_id", nullable = false)
+    @JoinColumn(name = "livre_id", nullable = true)
     private Livre livre;
 }
