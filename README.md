@@ -85,3 +85,46 @@ Voir le fichier `schema_bibliotheque.dbml` pour importer le diagramme dans dbdia
 ```
 
 Les routes peuvent également être vérifiées dans Swagger UI ou Postman. Les réponses d'erreur sont centralisées et comportent une clé `msg`.
+
+
+## MCD
+
+``` mermaid erDiagram
+    LIVRE ||--o{ AVIS : "possède"
+
+    LIVRE {
+        Long id
+        String title
+        String author
+        double price
+    }
+
+    AVIS {
+        Long id
+        String commentaire
+        int note
+    }
+```
+
+## MLD
+
+``` mermaid
+erDiagram
+    LIVRE |o--o{ AVIS : "référencé par"
+
+    LIVRE {
+        BIGINT id PK
+        VARCHAR title
+        VARCHAR author
+        DOUBLE price
+    }
+
+    AVIS {
+        BIGINT id PK
+        VARCHAR commentaire
+        INTEGER note
+        BIGINT livre_id FK "NULL autorisé"
+    }
+```
+
+
