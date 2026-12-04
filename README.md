@@ -87,10 +87,18 @@ Voir le fichier `schema_bibliotheque.dbml` pour importer le diagramme dans dbdia
 Les routes peuvent également être vérifiées dans Swagger UI ou Postman. Les réponses d'erreur sont centralisées et comportent une clé `msg`.
 
 
-## MCD
 
-``` mermaid erDiagram
-    LIVRE ||--o{ AVIS : "possède"
+## Modélisation de la base de données
+
+Notre API Bibliothèque repose sur deux entités : `Livre` et `Avis`.
+
+Un livre peut posséder plusieurs avis, tandis qu'un avis peut être associé à un seul livre ou être détaché.
+
+### 1. MCD : Modèle Conceptuel de Données
+
+```mermaid
+erDiagram
+    LIVRE |o--o{ AVIS : "possede"
 
     LIVRE {
         Long id
@@ -102,15 +110,15 @@ Les routes peuvent également être vérifiées dans Swagger UI ou Postman. Les 
     AVIS {
         Long id
         String commentaire
-        int note
+        Integer note
     }
 ```
 
-## MLD
+### 2. MLD : Modèle Logique de Données
 
-``` mermaid
+```mermaid
 erDiagram
-    LIVRE |o--o{ AVIS : "référencé par"
+    LIVRE |o--o{ AVIS : "est_reference_par"
 
     LIVRE {
         BIGINT id PK
@@ -123,8 +131,22 @@ erDiagram
         BIGINT id PK
         VARCHAR commentaire
         INTEGER note
-        BIGINT livre_id FK "NULL autorisé"
+        BIGINT livre_id FK "nullable"
     }
 ```
 
+### Explication de la relation
 
+- **Cardinalité Livre → Avis :** 0,N
+- **Cardinalité Avis → Livre :** 0,1
+- **Clé primaire de Livre :** `id`
+- **Clé primaire de Avis :** `id`
+- **Clé étrangère :** `avis.livre_id`
+
+La relation est de type **OneToMany / ManyToOne**.
+
+Aucune table de jointure n'est nécessaire : la clé étrangère `livre_id` est directement stockée dans la table `avis`.
+
+Cette clé peut être `NULL` afin de permettre le détachement d'un avis sans le supprimer.
+
+La suppression d'un livre entraîne la suppression de ses avis encore associés grâce à `CascadeType.REMOVE`.
