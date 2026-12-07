@@ -47,8 +47,8 @@ La configuration utilisée pour les tests locaux est :
 ```properties
 spring.datasource.url=jdbc:h2:file:./data/bibliotheque
 spring.datasource.driver-class-name=org.h2.Driver
-spring.datasource.username=sa
-spring.datasource.password=
+spring.datasource.username=livre
+spring.datasource.password=livre
 spring.jpa.hibernate.ddl-auto=update
 
 spring.h2.console.enabled=true

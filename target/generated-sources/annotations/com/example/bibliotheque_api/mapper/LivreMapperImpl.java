@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-12-07T20:42:05+0100",
-    comments = "version: 1.6.3, compiler: javac, environment: Java 21.0.12.1 (Eclipse Adoptium)"
+    date = "2026-12-07T21:16:57+0100",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.47.0.v20261110-0558, environment: Java 25.0.5.1 (Eclipse Adoptium)"
 )
 @Component
 public class LivreMapperImpl implements LivreMapper {
@@ -43,9 +43,9 @@ public class LivreMapperImpl implements LivreMapper {
 
         Livre livre = new Livre();
 
-        livre.setTitle( dto.title() );
         livre.setAuthor( dto.author() );
         livre.setPrice( dto.price() );
+        livre.setTitle( dto.title() );
 
         return livre;
     }

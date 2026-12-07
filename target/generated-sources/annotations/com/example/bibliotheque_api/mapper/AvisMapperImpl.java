@@ -9,8 +9,8 @@ import org.springframework.stereotype.Component;
 
 @Generated(
     value = "org.mapstruct.ap.MappingProcessor",
-    date = "2026-12-07T20:42:06+0100",
-    comments = "version: 1.6.3, compiler: javac, environment: Java 21.0.12.1 (Eclipse Adoptium)"
+    date = "2026-12-07T21:16:57+0100",
+    comments = "version: 1.6.3, compiler: Eclipse JDT (IDE) 3.47.0.v20261110-0558, environment: Java 25.0.5.1 (Eclipse Adoptium)"
 )
 @Component
 public class AvisMapperImpl implements AvisMapper {
